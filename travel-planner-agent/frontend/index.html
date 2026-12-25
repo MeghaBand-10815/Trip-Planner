@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Planner Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>✈️ Travel Planner Agent</h1>
+      <p class="subtitle">AI agent checks live weather, real places and your budget, then builds your itinerary.</p>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <label>Destination <input id="destination" placeholder="e.g. Goa" /></label>
+        <label>Days <input id="days" type="number" min="1" max="10" value="3" /></label>
+        <label>Budget (₹) <input id="budget" type="number" min="1000" step="500" value="15000" /></label>
+        <label>Travelers <input id="travelers" type="number" min="1" max="10" value="1" /></label>
+      </div>
+      <label>Interests (optional, comma separated)
+        <input id="interests" placeholder="beach, temples, food" />
+      </label>
+      <button id="plan-btn" class="primary">Plan my trip</button>
+      <p id="error" class="error hidden"></p>
+    </section>
+
+    <section id="loading" class="card hidden">
+      <div class="spinner"></div>
+      <p>Agent is checking weather, searching places and calculating budget… (can take 20-40 seconds)</p>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="card">
+        <h2 id="title"></h2>
+        <p id="summary"></p>
+        <p id="total" class="total"></p>
+        <div id="budget-bars"></div>
+      </div>
+      <div id="days-box"></div>
+      <div class="card" id="tips-card"><h3>💡 Tips</h3><ul id="tips"></ul></div>
+      <details class="card">
+        <summary>🧠 Agent activity (which tools it called)</summary>
+        <ul id="trace"></ul>
+      </details>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
